@@ -138,6 +138,23 @@ suite('Extension Test Suite', () => {
 		assert.strictEqual(colors.editorForeground, '#d4d4d4');
 	});
 
+	test('resolveThemeColors maps extra TextMate scopes onto token groups', () => {
+		const colors = resolveThemeColors(undefined, {
+			textMateRules: [
+				{ scope: ['string.quoted.double'], settings: { foreground: '#101010' } },
+				{ scope: ['entity.name.function.member'], settings: { foreground: '#202020' } },
+				{ scope: ['constant.character.escape'], settings: { foreground: '#303030' } },
+				{ scope: ['keyword.operator.assignment'], settings: { foreground: '#404040' } },
+				{ scope: ['comment.block.documentation'], settings: { foreground: '#505050' } }
+			]
+		});
+		assert.strictEqual(colors.strings, '#101010');
+		assert.strictEqual(colors.functions, '#202020');
+		assert.strictEqual(colors.constants, '#303030');
+		assert.strictEqual(colors.operators, '#404040');
+		assert.strictEqual(colors.comments, '#505050');
+	});
+
 	test('resolveThemeColors accepts short hex and drops the alpha channel', () => {
 		const colors = resolveThemeColors(
 			{ 'editor.foreground': '#abc', 'editor.background': '#11223344' },
