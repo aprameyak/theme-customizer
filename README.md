@@ -61,21 +61,21 @@ The syntax color pickers are keyed by token category (`keywords`, `strings`, `co
 
 | Picker category | TextMate scopes |
 | --- | --- |
-| `keywords` | `keyword`, `storage.type`, `storage.modifier` |
-| `controlKeywords` | `keyword.control` |
-| `strings` | `string` |
+| `keywords` | `keyword`, `keyword.other`, `storage`, `storage.type`, `storage.type.class`, `storage.modifier` |
+| `controlKeywords` | `keyword.control`, `keyword.control.conditional`, `keyword.control.loop` |
+| `strings` | `string`, `string.quoted`, `string.quoted.single`, `string.quoted.double`, `string.regexp` |
 | `templateStrings` | `string.template`, `string.interpolated` |
-| `comments` | `comment`, `comment.line`, `comment.block` |
-| `numbers` | `constant.numeric`, `constant.language` |
-| `constants` | `constant.other` |
-| `functions` | `entity.name.function`, `support.function` |
-| `classes` | `entity.name.type`, `entity.name.class` |
-| `variables` | `variable`, `support.variable` |
-| `parameters` | `variable.parameter` |
+| `comments` | `comment`, `comment.line`, `comment.line.double-slash`, `comment.block`, `comment.block.documentation` |
+| `numbers` | `constant.numeric`, `constant.numeric.integer`, `constant.language` |
+| `constants` | `constant.other`, `constant.character`, `constant.character.escape`, `constant.other.symbol` |
+| `functions` | `entity.name.function`, `entity.name.function.member`, `support.function`, `support.function.builtin` |
+| `classes` | `entity.name.type`, `entity.name.type.class`, `entity.name.class`, `support.class` |
+| `variables` | `variable`, `variable.other`, `variable.language`, `support.variable` |
+| `parameters` | `variable.parameter`, `variable.parameter.function` |
 | `tags` | `entity.name.tag` |
 | `attributes` | `entity.other.attribute-name` |
-| `punctuation` | `punctuation`, `meta.brace` |
-| `operators` | `keyword.operator` |
+| `punctuation` | `punctuation`, `punctuation.definition`, `punctuation.separator`, `punctuation.terminator`, `meta.brace` |
+| `operators` | `keyword.operator`, `keyword.operator.assignment`, `keyword.operator.arithmetic`, `keyword.operator.comparison`, `keyword.operator.logical` |
 
 For example, a rule with scope `storage.type` and a foreground color fills the Keywords picker, and a rule with scope `string.interpolated` fills the Template Strings picker. A scope that is not in the table is ignored when the panel loads. Three pickers fall back to another category when they have no color of their own: Control Keywords uses `keywords`, Template Strings uses `strings`, and Parameters uses `variables`.
 

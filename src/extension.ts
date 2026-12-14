@@ -9,30 +9,59 @@ import * as vscode from 'vscode';
  */
 const TOKEN_SCOPE_KEYS: Record<string, string> = {
     'keyword': 'keywords',
+    'keyword.other': 'keywords',
+    'storage': 'keywords',
     'storage.type': 'keywords',
+    'storage.type.class': 'keywords',
     'storage.modifier': 'keywords',
     'keyword.control': 'controlKeywords',
+    'keyword.control.conditional': 'controlKeywords',
+    'keyword.control.loop': 'controlKeywords',
     'string': 'strings',
+    'string.quoted': 'strings',
+    'string.quoted.single': 'strings',
+    'string.quoted.double': 'strings',
+    'string.regexp': 'strings',
     'string.template': 'templateStrings',
     'string.interpolated': 'templateStrings',
     'comment': 'comments',
     'comment.line': 'comments',
+    'comment.line.double-slash': 'comments',
     'comment.block': 'comments',
+    'comment.block.documentation': 'comments',
     'constant.numeric': 'numbers',
+    'constant.numeric.integer': 'numbers',
     'constant.language': 'numbers',
     'constant.other': 'constants',
+    'constant.character': 'constants',
+    'constant.character.escape': 'constants',
+    'constant.other.symbol': 'constants',
     'entity.name.function': 'functions',
+    'entity.name.function.member': 'functions',
     'support.function': 'functions',
+    'support.function.builtin': 'functions',
     'entity.name.type': 'classes',
+    'entity.name.type.class': 'classes',
     'entity.name.class': 'classes',
+    'support.class': 'classes',
     'variable': 'variables',
+    'variable.other': 'variables',
+    'variable.language': 'variables',
     'support.variable': 'variables',
     'variable.parameter': 'parameters',
+    'variable.parameter.function': 'parameters',
     'entity.name.tag': 'tags',
     'entity.other.attribute-name': 'attributes',
     'punctuation': 'punctuation',
+    'punctuation.definition': 'punctuation',
+    'punctuation.separator': 'punctuation',
+    'punctuation.terminator': 'punctuation',
     'meta.brace': 'punctuation',
-    'keyword.operator': 'operators'
+    'keyword.operator': 'operators',
+    'keyword.operator.assignment': 'operators',
+    'keyword.operator.arithmetic': 'operators',
+    'keyword.operator.comparison': 'operators',
+    'keyword.operator.logical': 'operators'
 };
 
 /**
@@ -191,15 +220,21 @@ export function activate(context: vscode.ExtensionContext) {
                     );
 
                     const managedScopes = new Set([
-                        'keyword', 'storage.type', 'storage.modifier',
-                        'keyword.control', 'string', 'string.template', 'string.interpolated',
-                        'comment', 'comment.line', 'comment.block',
-                        'constant.numeric', 'constant.language', 'constant.other',
-                        'entity.name.function', 'support.function',
-                        'entity.name.type', 'entity.name.class',
-                        'variable', 'support.variable', 'variable.parameter',
+                        'keyword', 'keyword.other', 'storage', 'storage.type', 'storage.type.class', 'storage.modifier',
+                        'keyword.control', 'keyword.control.conditional', 'keyword.control.loop',
+                        'string', 'string.quoted', 'string.quoted.single', 'string.quoted.double', 'string.regexp',
+                        'string.template', 'string.interpolated',
+                        'comment', 'comment.line', 'comment.line.double-slash', 'comment.block', 'comment.block.documentation',
+                        'constant.numeric', 'constant.numeric.integer', 'constant.language',
+                        'constant.other', 'constant.character', 'constant.character.escape', 'constant.other.symbol',
+                        'entity.name.function', 'entity.name.function.member', 'support.function', 'support.function.builtin',
+                        'entity.name.type', 'entity.name.type.class', 'entity.name.class', 'support.class',
+                        'variable', 'variable.other', 'variable.language', 'support.variable',
+                        'variable.parameter', 'variable.parameter.function',
                         'entity.name.tag', 'entity.other.attribute-name',
-                        'punctuation', 'meta.brace', 'keyword.operator'
+                        'punctuation', 'punctuation.definition', 'punctuation.separator', 'punctuation.terminator', 'meta.brace',
+                        'keyword.operator', 'keyword.operator.assignment', 'keyword.operator.arithmetic',
+                        'keyword.operator.comparison', 'keyword.operator.logical'
                     ]);
                     const existingTokenConfig = config.get('editor.tokenColorCustomizations') as any || {};
                     const existingRules: any[] = existingTokenConfig.textMateRules || [];
@@ -208,22 +243,22 @@ export function activate(context: vscode.ExtensionContext) {
                         return !scopes.some((s: string) => managedScopes.has(s));
                     });
                     const newRules = [
-                        { scope: ['keyword', 'storage.type', 'storage.modifier'], settings: { foreground: message.colors.keywords } },
-                        { scope: ['keyword.control'], settings: { foreground: message.colors.controlKeywords } },
-                        { scope: ['string'], settings: { foreground: message.colors.strings } },
+                        { scope: ['keyword', 'keyword.other', 'storage', 'storage.type', 'storage.type.class', 'storage.modifier'], settings: { foreground: message.colors.keywords } },
+                        { scope: ['keyword.control', 'keyword.control.conditional', 'keyword.control.loop'], settings: { foreground: message.colors.controlKeywords } },
+                        { scope: ['string', 'string.quoted', 'string.quoted.single', 'string.quoted.double', 'string.regexp'], settings: { foreground: message.colors.strings } },
                         { scope: ['string.template', 'string.interpolated'], settings: { foreground: message.colors.templateStrings } },
                         { scope: ['comment'], settings: { foreground: message.colors.comments } },
-                        { scope: ['comment.line', 'comment.block'], settings: { foreground: message.colors.comments, fontStyle: 'italic' } },
-                        { scope: ['constant.numeric', 'constant.language'], settings: { foreground: message.colors.numbers } },
-                        { scope: ['constant.other'], settings: { foreground: message.colors.constants } },
-                        { scope: ['entity.name.function', 'support.function'], settings: { foreground: message.colors.functions } },
-                        { scope: ['entity.name.type', 'entity.name.class'], settings: { foreground: message.colors.classes } },
-                        { scope: ['variable', 'support.variable'], settings: { foreground: message.colors.variables } },
-                        { scope: ['variable.parameter'], settings: { foreground: message.colors.parameters } },
+                        { scope: ['comment.line', 'comment.line.double-slash', 'comment.block', 'comment.block.documentation'], settings: { foreground: message.colors.comments, fontStyle: 'italic' } },
+                        { scope: ['constant.numeric', 'constant.numeric.integer', 'constant.language'], settings: { foreground: message.colors.numbers } },
+                        { scope: ['constant.other', 'constant.character', 'constant.character.escape', 'constant.other.symbol'], settings: { foreground: message.colors.constants } },
+                        { scope: ['entity.name.function', 'entity.name.function.member', 'support.function', 'support.function.builtin'], settings: { foreground: message.colors.functions } },
+                        { scope: ['entity.name.type', 'entity.name.type.class', 'entity.name.class', 'support.class'], settings: { foreground: message.colors.classes } },
+                        { scope: ['variable', 'variable.other', 'variable.language', 'support.variable'], settings: { foreground: message.colors.variables } },
+                        { scope: ['variable.parameter', 'variable.parameter.function'], settings: { foreground: message.colors.parameters } },
                         { scope: ['entity.name.tag'], settings: { foreground: message.colors.tags } },
                         { scope: ['entity.other.attribute-name'], settings: { foreground: message.colors.attributes } },
-                        { scope: ['punctuation', 'meta.brace'], settings: { foreground: message.colors.punctuation } },
-                        { scope: ['keyword.operator'], settings: { foreground: message.colors.operators } }
+                        { scope: ['punctuation', 'punctuation.definition', 'punctuation.separator', 'punctuation.terminator', 'meta.brace'], settings: { foreground: message.colors.punctuation } },
+                        { scope: ['keyword.operator', 'keyword.operator.assignment', 'keyword.operator.arithmetic', 'keyword.operator.comparison', 'keyword.operator.logical'], settings: { foreground: message.colors.operators } }
                     ];
                     await config.update(
                         'editor.tokenColorCustomizations',
