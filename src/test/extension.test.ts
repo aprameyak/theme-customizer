@@ -61,6 +61,20 @@ suite('Extension Test Suite', () => {
 		assert.strictEqual(normalizeHexInput('#abc'), undefined);
 	});
 
+	test('normalizeHexInput rejects malformed hex strings', () => {
+		assert.strictEqual(normalizeHexInput(''), undefined);
+		assert.strictEqual(normalizeHexInput('   '), undefined);
+		assert.strictEqual(normalizeHexInput('aabbcc'), undefined);
+		assert.strictEqual(normalizeHexInput('#12345'), undefined);
+		assert.strictEqual(normalizeHexInput('#1234567'), undefined);
+		assert.strictEqual(normalizeHexInput('#12345g'), undefined);
+		assert.strictEqual(normalizeHexInput('#aabbccdd'), undefined);
+		assert.strictEqual(normalizeHexInput('#12 456'), undefined);
+		assert.strictEqual(normalizeHexInput('  #ABCDEF  '), '#abcdef');
+		assert.strictEqual(normalizeHexInput('#000000'), '#000000');
+		assert.strictEqual(normalizeHexInput('#FFFFFF'), '#ffffff');
+	});
+
 	test('Preset themes are properly defined', () => {
 		const presets = ['dark', 'light', 'high-contrast', 'monokai', 'solarized', 'github'];
 
