@@ -35,6 +35,9 @@ Prerequisites: Node.js 22 or newer, and VS Code 1.107 or newer.
    npm test
    ```
 
+   `npm test` compiles and lints, then runs `@vscode/test-cli` with the file pattern in `.vscode-test.mjs` (`out/test/**/*.test.js`). The source for those tests is `src/test/extension.test.ts`.
+
+
 5. Lint the sources:
 
    ```bash
