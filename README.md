@@ -15,6 +15,10 @@ A VS Code extension that lets you change editor, UI, and syntax colors from a co
 - Export the current colors to a JSON file and import them again later.
 - A Reset button that removes `workbench.colorCustomizations` and `editor.tokenColorCustomizations` from your user settings.
 
+## Developing locally
+
+Open this folder in VS Code, run `npm install`, then `npm run compile`. Press F5 to launch the Extension Development Host. In that window, run "Open Theme Customizer" from the Command Palette.
+
 ## Getting started
 
 The extension is not published to the Marketplace from this repo, so run it from source or package it yourself.
