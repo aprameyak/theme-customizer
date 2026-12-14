@@ -103,4 +103,49 @@ suite('Extension Test Suite', () => {
 		assert.strictEqual(colors.operators, '#555555');
 		assert.strictEqual(colors.editorBackground, '#aabbcc');
 	});
+
+	test('resolveThemeColors uses defaults for empty configurations', () => {
+		const colors = resolveThemeColors(undefined, undefined);
+		assert.strictEqual(colors.editorBackground, '#1e1e1e');
+		assert.strictEqual(colors.editorForeground, '#d4d4d4');
+		assert.strictEqual(colors.keywords, '#569cd6');
+		assert.strictEqual(colors.strings, '#ce9178');
+		assert.strictEqual(colors.comments, '#6a9955');
+		assert.strictEqual(colors.controlKeywords, '#c586c0');
+		assert.strictEqual(colors.templateStrings, '#ce9178');
+		assert.strictEqual(colors.parameters, '#9cdcfe');
+	});
+
+	test('resolveThemeColors keeps overrides and fills the rest with defaults', () => {
+		const colors = resolveThemeColors(
+			{ 'editor.background': '#112233', 'statusBar.background': 'not-a-color' },
+			{
+				textMateRules: [
+					{ scope: 'string', settings: { foreground: '#ABCDEF' } },
+					{ scope: ['comment'], settings: {} },
+					{ scope: ['unknown.scope'], settings: { foreground: '#010101' } },
+					{ scope: ['keyword'], settings: { foreground: '#222222' } }
+				]
+			}
+		);
+		assert.strictEqual(colors.editorBackground, '#112233');
+		assert.strictEqual(colors.statusBarBackground, '#007acc');
+		assert.strictEqual(colors.strings, '#abcdef');
+		assert.strictEqual(colors.comments, '#6a9955');
+		assert.strictEqual(colors.keywords, '#222222');
+		assert.strictEqual(colors.controlKeywords, '#222222');
+		assert.strictEqual(colors.functions, '#dcdcaa');
+		assert.strictEqual(colors.editorForeground, '#d4d4d4');
+	});
+
+	test('resolveThemeColors accepts short hex and drops the alpha channel', () => {
+		const colors = resolveThemeColors(
+			{ 'editor.foreground': '#abc', 'editor.background': '#11223344' },
+			{ textMateRules: [{ scope: ['variable'], settings: { foreground: '#fff' } }] }
+		);
+		assert.strictEqual(colors.editorForeground, '#aabbcc');
+		assert.strictEqual(colors.editorBackground, '#112233');
+		assert.strictEqual(colors.variables, '#ffffff');
+		assert.strictEqual(colors.parameters, '#ffffff');
+	});
 });
