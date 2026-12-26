@@ -165,4 +165,18 @@ suite('Extension Test Suite', () => {
 		assert.strictEqual(colors.variables, '#ffffff');
 		assert.strictEqual(colors.parameters, '#ffffff');
 	});
+
+	test('normalizeHexInput lowercases valid values and rejects the rest', () => {
+		assert.strictEqual(normalizeHexInput('  #AABBCC '), '#aabbcc');
+		for (const value of ['', '#abc', '#aabbccdd', 'aabbcc', '#gggggg']) {
+			assert.strictEqual(normalizeHexInput(value), undefined, value);
+		}
+	});
+
+	test('resolveThemeColors falls back to defaults for missing or invalid colors', () => {
+		const colors = resolveThemeColors({ 'editor.background': 'red', 'editor.foreground': 5 }, undefined);
+		assert.strictEqual(colors.editorBackground, '#1e1e1e');
+		assert.strictEqual(colors.editorForeground, '#d4d4d4');
+		assert.strictEqual(resolveThemeColors(undefined, undefined).statusBarBackground, '#007acc');
+	});
 });
