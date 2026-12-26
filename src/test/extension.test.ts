@@ -1,6 +1,6 @@
 import * as assert from 'assert';
 import * as vscode from 'vscode';
-import { getCurrentThemeColors, normalizeHexInput, resolveThemeColors } from '../extension';
+import { getCurrentThemeColors, normalizeHexInput, parseThemeFile, resolveThemeColors } from '../extension';
 
 suite('Extension Test Suite', () => {
 
@@ -178,5 +178,26 @@ suite('Extension Test Suite', () => {
 		assert.strictEqual(colors.editorBackground, '#1e1e1e');
 		assert.strictEqual(colors.editorForeground, '#d4d4d4');
 		assert.strictEqual(resolveThemeColors(undefined, undefined).statusBarBackground, '#007acc');
+	});
+
+	test('parseThemeFile accepts an exported theme', () => {
+		const theme = parseThemeFile('{"workbench":{"editor.background":"#000000"},"tokenColors":{}}');
+		assert.deepStrictEqual(theme?.workbench, { 'editor.background': '#000000' });
+	});
+
+	test('parseThemeFile rejects missing keys and wrong types', () => {
+		for (const text of [
+			'null', '[]', '"theme"', '{}',
+			'{"workbench":{}}',
+			'{"tokenColors":{}}',
+			'{"workbench":"red","tokenColors":{}}',
+			'{"workbench":{},"tokenColors":[]}'
+		]) {
+			assert.strictEqual(parseThemeFile(text), undefined, text);
+		}
+	});
+
+	test('parseThemeFile throws on malformed JSON', () => {
+		assert.throws(() => parseThemeFile('{"workbench":'), SyntaxError);
 	});
 });
