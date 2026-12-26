@@ -74,6 +74,14 @@ export function normalizeHexInput(value: string): string | undefined {
     return /^#[0-9a-f]{6}$/.test(hex) ? hex : undefined;
 }
 
+export function parseThemeFile(text: string) {
+    const data = JSON.parse(text);
+    const isObject = (value: unknown) => typeof value === 'object' && value !== null && !Array.isArray(value);
+    return isObject(data) && isObject(data.workbench) && isObject(data.tokenColors)
+        ? data as { workbench: object; tokenColors: object }
+        : undefined;
+}
+
 function toPickerHex(value: unknown, fallback: string): string {
     if (typeof value !== 'string') {
         return fallback;
@@ -344,8 +352,8 @@ export function activate(context: vscode.ExtensionContext) {
                         panel.webview.postMessage({ type: 'status', status: 'info', message: 'Import cancelled' });
                     } else {
                         const content = await vscode.workspace.fs.readFile(uri[0]);
-                        const themeData = JSON.parse(Buffer.from(content).toString('utf8'));
-                        if (themeData.workbench && themeData.tokenColors) {
+                        const themeData = parseThemeFile(Buffer.from(content).toString('utf8'));
+                        if (themeData) {
                             const config = vscode.workspace.getConfiguration();
                             await config.update('workbench.colorCustomizations', themeData.workbench, vscode.ConfigurationTarget.Global);
                             await config.update('editor.tokenColorCustomizations', themeData.tokenColors, vscode.ConfigurationTarget.Global);
