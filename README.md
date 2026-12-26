@@ -1,6 +1,6 @@
 # ThemeCustomizer
 
-[![VS Code Marketplace](https://img.shields.io/badge/VS%20Code-Marketplace-007ACC?logo=visualstudiocode&logoColor=white)](https://marketplace.visualstudio.com/items?itemName=aprameyakannan.custom-code) [![Version](https://img.shields.io/github/package-json/v/aprameyak/ThemeCustomizer)](https://github.com/aprameyak/ThemeCustomizer/releases) [![License](https://img.shields.io/github/license/aprameyak/ThemeCustomizer)](LICENSE)
+[![VS Code Marketplace](https://img.shields.io/badge/VS%20Code-Marketplace-007ACC?logo=visualstudiocode&logoColor=white)](https://marketplace.visualstudio.com/items?itemName=aprameyakannan.custom-code) [![Version](https://img.shields.io/github/package-json/v/aprameyak/theme-customizer)](https://github.com/aprameyak/theme-customizer/releases) [![License](https://img.shields.io/github/license/aprameyak/theme-customizer)](LICENSE)
 
 A VS Code extension that lets you change editor, UI, and syntax colors from a color picker panel instead of editing `settings.json` by hand.
 
@@ -24,8 +24,8 @@ Open this folder in VS Code, run `npm install`, then `npm run compile`. Press F5
 The extension is not published to the Marketplace from this repo, so run it from source or package it yourself.
 
 ```bash
-git clone https://github.com/aprameyak/ThemeCustomizer.git
-cd ThemeCustomizer
+git clone https://github.com/aprameyak/theme-customizer.git
+cd theme-customizer
 npm install
 npm run compile
 ```
@@ -36,7 +36,7 @@ To build an installable `.vsix` (uses the `@vscode/vsce` dev dependency):
 
 ```bash
 npx vsce package
-code --install-extension custom-code-0.2.0.vsix
+code --install-extension custom-code-0.4.0.vsix
 ```
 
 Other scripts: `npm run watch` (recompile on change), `npm run lint`, and `npm test` (compiles, lints, then runs tests with `@vscode/test-cli`).
