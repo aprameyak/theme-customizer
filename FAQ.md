@@ -2,15 +2,15 @@
 
 ## What can I change?
 
-Theme Customizer lets you edit VS Code workbench, editor, terminal, and syntax colours from a colour picker panel instead of writing every setting by hand.
+Theme Customizer lets you edit VS Code workbench, editor, UI, and syntax colours from a colour picker panel instead of writing every setting by hand.
 
 ## Where are my changes saved?
 
 Changes are written to your VS Code settings, including workbench colour customisations and token colour customisations. Review those settings before sharing them with other people.
 
-## How do I undo a colour?
+## How do I undo my changes?
 
-Use the reset controls in the panel for one colour or a whole section. You can also remove the matching entry from your settings file.
+**Reset to Default** removes all workbench and token colour customisations from your user settings, including ones you added by hand. To undo a single colour, remove its entry from your settings file.
 
 ## Why does a colour look different in another theme?
 
